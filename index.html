@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>日栖 Daily Nest</title>
+  <meta name="theme-color" content="#173f7a" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div><div id="date" class="date"></div><div class="loc">📍 新加坡</div></div>
+      <div class="brand"><div class="brand-cn">日栖</div><div class="brand-en">Daily Nest</div></div>
+    </header>
+    <main>
+      <h1>今天是怎样的一天？</h1>
+      <nav class="tabs"><button id="tabOverview" class="active">概览</button><button id="tabHour">小时</button></nav>
+      <section id="overview" class="panel active">
+        <section class="card hero-card">
+          <div class="split"><h2>🕒 当前小时</h2><div class="right"><b id="hourRange"></b><span>这一小时你在做什么？</span></div></div>
+          <label>活动</label><div id="activities" class="chips"></div>
+          <label>状态</label><div id="statuses" class="chips"></div>
+          <label>一句描述（可选）</label><input id="note" placeholder="例如：把页面结构重新梳理清楚" maxlength="60" />
+          <div class="twocol"><input id="plan" placeholder="计划：例如 写方案" /><input id="actual" placeholder="实际：例如 写记录" /></div>
+          <button id="saveHour" class="primary save-hour">保存这一小时</button>
+        </section>
+        <section class="card"><div class="split"><h2>今日时间轴</h2><button id="viewAll" class="link">查看全部 ›</button></div><div id="preview" class="timeline"></div></section>
+        <section class="card"><div class="split"><h2>✦ 今日灵感</h2><div><button id="newQuote" class="link">换一句</button><button id="useQuote" class="link">用于笔记</button></div></div><blockquote id="quote"></blockquote><p id="quoteMeta" class="muted"></p></section>
+        <div class="bottom-actions"><button id="saveDay" class="secondary">保存今日</button><button id="genNote" class="primary">生成笔记</button></div>
+      </section>
+      <section id="hourly" class="panel">
+        <section class="card stats"><div><span>深度工作</span><b id="deep">0h</b></div><div><span>恢复</span><b id="recover">0h</b></div><div><span>偏移</span><b id="drift">0次</b></div></section>
+        <section class="card"><h2>今日时间轴</h2><div id="full" class="timeline"></div></section>
+        <section class="card"><h2>计划 vs 实际</h2><p id="pva" class="info"></p></section>
+        <section class="card"><h2>🌙 晚间复盘</h2><ul id="review"></ul></section>
+        <div class="bottom-actions"><button id="backfill" class="secondary">补记上一小时</button><button id="recordNow" class="primary">记录当前小时</button></div>
+      </section>
+    </main>
+    <footer class="nav"><span class="on">⌂<br>今日</span><span>□<br>日历</span><span>▱<br>素材</span><span>✈<br>发布</span><span>○<br>回看</span></footer>
+  </div>
+  <dialog id="dialog"><h2>今日笔记草稿</h2><textarea id="draft"></textarea><div class="bottom-actions"><button id="close" class="secondary">关闭</button><button id="copy" class="primary">复制</button></div></dialog>
+  <script src="script.js"></script>
+</body>
+</html>
